@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeClimb.Views.NextMovePage"
+             BackgroundColor="White"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="*,Auto" ColumnDefinitions="*">
+        
+        <!-- Background pattern with climbing holds -->
+        <Image Source="profile_screen.svg"
+               Aspect="AspectFill"
+               Opacity="0.9"
+               Grid.RowSpan="2"
+               Grid.ColumnSpan="1"
+               IsVisible="True"/>
+
+        <!-- Main content -->
+        <ScrollView Grid.Row="0">
+            <Grid Padding="20" RowSpacing="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Header with avatar and like button -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Frame Grid.Column="0"
+                           HeightRequest="40"
+                           WidthRequest="40"
+                           CornerRadius="20"
+                           Padding="0"
+                           IsClippedToBounds="True"
+                           HasShadow="False">
+                        <Image Source="user_photo.jpg"
+                               Aspect="AspectFill"/>
+                    </Frame>
+
+                    <Frame Grid.Column="2"
+                           HeightRequest="40"
+                           WidthRequest="40"
+                           CornerRadius="20"
+                           Padding="0"
+                           BackgroundColor="WhiteSmoke"
+                           HasShadow="False">
+                        <Image Source="heart_icon.png"
+                               HeightRequest="24"
+                               WidthRequest="24"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Frame>
+                </Grid>
+
+                <!-- Back button -->
+                <Frame Grid.Row="1"
+                       HeightRequest="40"
+                       WidthRequest="40"
+                       CornerRadius="20"
+                       Padding="0"
+                       BackgroundColor="WhiteSmoke"
+                       HorizontalOptions="Start"
+                       HasShadow="False">
+                    <ImageButton Source="arrow_left.png"
+                                 HeightRequest="24"
+                                 WidthRequest="24"
+                                 BackgroundColor="Transparent"
+                                 Clicked="OnBackClicked"/>
+                </Frame>
+
+                <!-- Title -->
+                <Label Grid.Row="2"
+                       Text="What's your&#10;next move?"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       TextColor="#222222"
+                       LineHeight="1.2"/>
+
+                <!-- Spacer -->
+                <BoxView Grid.Row="3"
+                         HeightRequest="20"
+                         Color="Transparent"/>
+
+                <!-- Log Climb button -->
+                <Button Grid.Row="4"
+                        Text="✓ Log Climb"
+                        TextColor="White"
+                        FontSize="18"
+                        BackgroundColor="#468A6F"
+                        CornerRadius="25"
+                        HeightRequest="50"
+                        Clicked="OnLogClimbClicked"/>
+
+                <!-- Track progress text -->
+                <Label Grid.Row="5"
+                       Text="Track your recent progress."
+                       FontSize="14"
+                       TextColor="#999999"
+                       Margin="10,0,0,15"/>
+
+                <!-- Create track button -->
+                <Button Grid.Row="6"
+                        Text="+ Create track"
+                        TextColor="White"
+                        FontSize="18"
+                        BackgroundColor="#F44D32"
+                        CornerRadius="25"
+                        HeightRequest="50"
+                        Clicked="OnCreateTrackClicked"/>
+
+                <!-- Add challenge text -->
+                <Label Grid.Row="7"
+                       Text="Add a new challenge or routine."
+                       FontSize="14"
+                       TextColor="#999999"
+                       Margin="10,0,0,0"/>
+                       
+            </Grid>
+        </ScrollView>
+
+        <!-- Bottom navigation -->
+        <Grid Grid.Row="1"
+              BackgroundColor="White"
+              Padding="15,12"
+              ColumnDefinitions="*,*,*,*"
+              VerticalOptions="End">
+            <ImageButton Source="icon_home.png" 
+                         Grid.Column="0" 
+                         BackgroundColor="Transparent"
+                         HeightRequest="40"
+                         WidthRequest="40"
+                         HorizontalOptions="Center" />
+            <ImageButton Source="icon_search.png" 
+                         Grid.Column="1" 
+                         BackgroundColor="Transparent"
+                         HeightRequest="50"
+                         WidthRequest="50"
+                         HorizontalOptions="Center" />
+            
+            <ImageButton Source="icon_target.png" 
+                         Grid.Column="2" 
+                         BackgroundColor="Transparent"
+                         HeightRequest="30"
+                         WidthRequest="30"
+                         HorizontalOptions="Center" />
+            <ImageButton Source="icon_profile.png" 
+                         Grid.Column="3" 
+                         BackgroundColor="Transparent"
+                         HeightRequest="55"
+                         WidthRequest="55"
+                         HorizontalOptions="Center" />
+        </Grid>
+    </Grid>
+</ContentPage>

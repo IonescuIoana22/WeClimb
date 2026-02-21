@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeClimb.Views.EditUserProfilePage"
+             Title="Edit Profile">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="10">
+
+            <Entry x:Name="UserIdEntry" Placeholder="User ID" />
+            <Entry x:Name="UsernameEntry" Placeholder="Username" />
+            <Entry x:Name="FirstNameEntry" Placeholder="First Name" />
+            <Entry x:Name="SecondNameEntry" Placeholder="Second Name" />
+            <Entry x:Name="EmailEntry" Placeholder="Email" Keyboard="Email" />
+            <Entry x:Name="PasswordEntry" Placeholder="Password" IsPassword="True" />
+            <Entry x:Name="RoleEntry" Placeholder="Role" />
+            <Entry x:Name="BioEntry" Placeholder="Bio" />
+            <Entry x:Name="ProfileImageEntry" Placeholder="Profile Image URL" />
+            <Entry x:Name="AgeEntry" Placeholder="Age" Keyboard="Numeric" />
+
+            <Button Text="💾 Salvează modificările" Clicked="OnUpdateProfileClicked" />
+
+            <ScrollView HeightRequest="150">
+                <Label x:Name="DebugOutput"
+                       FontSize="14"
+                       TextColor="Red"
+                       LineBreakMode="WordWrap"
+                       VerticalOptions="Fill"
+                       Margin="10"
+                       Text="Debug output here..." x:FieldModifier="public" />
+            </ScrollView>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

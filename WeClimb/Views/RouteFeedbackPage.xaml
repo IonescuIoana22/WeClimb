@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeClimb.Views.RouteFeedbackPage"
+             Title="Route Feedback">
+
+    <StackLayout Padding="20" Spacing="15">
+
+        <Entry x:Name="UserIdEntry" Placeholder="User ID" />
+        <Entry x:Name="RouteIdEntry" Placeholder="Route ID" />
+        <Entry x:Name="RatingEntry" Placeholder="Rating (e.g., 4.5)" Keyboard="Numeric" />
+
+        <Button Text="✅ Adaugă Rating" Clicked="OnAddRatingClicked" />
+        <Button Text="👍 Like Traseu" Clicked="OnLikeClicked" />
+        <Button Text="👎 Retrage Like" Clicked="OnUnlikeClicked" />
+
+        <ScrollView HeightRequest="150">
+            <Label x:Name="DebugOutput"
+                   FontSize="14"
+                   TextColor="Red"
+                   LineBreakMode="WordWrap"
+                   VerticalOptions="Fill"
+                   Margin="10"
+                   Text="Debug output here..." x:FieldModifier="public" />
+        </ScrollView>
+
+    </StackLayout>
+</ContentPage>

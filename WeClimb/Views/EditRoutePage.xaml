@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeClimb.Views.EditRoutePage"
+             Title="Edit Route">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="12">
+
+            <Entry x:Name="RouteIdEntry" Placeholder="Route ID (din Firebase)" />
+            <Entry x:Name="NameEntry" Placeholder="Nume traseu" />
+            <Entry x:Name="DifficultyEntry" Placeholder="Dificultate (ex: V3)" />
+            <Entry x:Name="LocationEntry" Placeholder="Locație" />
+            <Entry x:Name="RouteTypeEntry" Placeholder="Tip traseu (ex: sport, boulder)" />
+            <Entry x:Name="ImageUrlEntry" Placeholder="URL Imagine" />
+            <Entry x:Name="VideoUrlEntry" Placeholder="URL Video" />
+            <Entry x:Name="CreatedByIdEntry" Placeholder="User ID autor" />
+            <Entry x:Name="RatingEntry" Placeholder="Rating (ex: 4.5)" Keyboard="Numeric" />
+
+            <CheckBox x:Name="DeletedCheckBox" />
+            <Label Text="✅ Marchează ca șters" />
+
+            <Button Text="💾 Actualizează Traseul" Clicked="OnUpdateRouteClicked" />
+
+            <ScrollView HeightRequest="150">
+                <Label x:Name="DebugOutput"
+                       FontSize="14"
+                       TextColor="Red"
+                       LineBreakMode="WordWrap"
+                       VerticalOptions="Fill"
+                       Margin="10"
+                       Text="Debug output here..." x:FieldModifier="public" />
+            </ScrollView>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

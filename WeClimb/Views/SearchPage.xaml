@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:WeClimb.Views.Controls"
+             x:Class="WeClimb.Views.SearchPage"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- Background SVG -->
+        <Image Source="profile_screen"
+               Aspect="AspectFill"
+               Opacity="0.8"
+               Grid.RowSpan="2"
+               IsVisible="True"/>
+
+        <!-- Main Content -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="25" Padding="20" Margin="0,40,0,100" HorizontalOptions="Center">
+
+                <!-- Top Bar with Back -->
+                <Grid ColumnDefinitions="Auto,*,Auto" Padding="0,0,0,10">
+                    <ImageButton Source="back_icon.png"
+                                 HeightRequest="30"
+                                 WidthRequest="30"
+                                 Clicked="OnBackClicked"
+                                 BackgroundColor="Transparent" />
+                    <Label Text="Search results"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="Black"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                    <Image Source="profile_picture.png"
+                           HeightRequest="40"
+                           WidthRequest="40" />
+                </Grid>
+
+                <!-- SearchBar -->
+                <SearchBar x:Name="SearchInput"
+                           Placeholder="Search tracks..."
+                           FontSize="14"
+                           TextColor="Black"
+                           PlaceholderColor="Gray"
+                           BackgroundColor="#F2F2F2"
+                           SearchButtonPressed="OnSearchPressed"
+                           WidthRequest="320"
+                           Margin="0,10" />
+
+                <!-- No Results -->
+                <VerticalStackLayout Spacing="10"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="CenterAndExpand">
+                    <Image Source="sad_icon" HeightRequest="150" />
+                    <Label Text="Oops, no holds on this wall."
+                           FontSize="16"
+                           TextColor="Gray"
+                           HorizontalOptions="Center" />
+                    <Label Text="Try something else?"
+                           FontSize="14"
+                           TextColor="#528D79"
+                           HorizontalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTrySomethingElseTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ✅ Reusable Bottom Navigation -->
+        <controls:BottomNavBar Grid.Row="1" />
+
+    </Grid>
+</ContentPage>

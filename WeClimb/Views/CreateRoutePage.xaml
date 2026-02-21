@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeClimb.Views.CreateRoutePage"
+             Title="Creare Traseu">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="12">
+
+            <Entry x:Name="CreatedByIdEntry" Placeholder="User ID (creator)" />
+            <Entry x:Name="NameEntry" Placeholder="Nume traseu" />
+            <Entry x:Name="DifficultyEntry" Placeholder="Dificultate (ex: V1)" />
+            <Entry x:Name="LocationEntry" Placeholder="Locație" />
+            <Entry x:Name="RouteTypeEntry" Placeholder="Tip (ex: sport, alpin)" />
+            <Entry x:Name="ImageUrlEntry" Placeholder="URL imagine" />
+            <Entry x:Name="VideoUrlEntry" Placeholder="URL video" />
+
+            <Button Text="✅ Creează Traseu" Clicked="OnCreateRouteClicked" />
+
+            <ScrollView HeightRequest="150">
+                <Label x:Name="DebugOutput"
+                       FontSize="14"
+                       TextColor="Red"
+                       LineBreakMode="WordWrap"
+                       VerticalOptions="Fill"
+                       Margin="10"
+                       Text="Debug output here..." x:FieldModifier="public" />
+            </ScrollView>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

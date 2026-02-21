@@ -1,0 +1,39 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeClimb.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Colors -->
+            <Color x:Key="PrimaryColor">#4F46E5</Color>
+            <Color x:Key="SecondaryColor">#6366F1</Color>
+            <Color x:Key="TertiaryColor">#6D28D9</Color>
+            <Color x:Key="PrimaryTextColor">#1F2937</Color>
+            <Color x:Key="SecondaryTextColor">#6B7280</Color>
+            <Color x:Key="BorderColor">#E5E7EB</Color>
+            
+            <!-- Light Theme -->
+            <Color x:Key="PageBackgroundColor">White</Color>
+            <Color x:Key="NavigationBarColor">White</Color>
+            
+            <!-- Dark Theme -->
+            <Style TargetType="Shell" ApplyToDerivedTypes="True">
+                <Setter Property="Shell.BackgroundColor" Value="{DynamicResource NavigationBarColor}" />
+                <Setter Property="Shell.ForegroundColor" Value="{DynamicResource PrimaryTextColor}" />
+                <Setter Property="Shell.TitleColor" Value="{DynamicResource PrimaryTextColor}" />
+                <Setter Property="Shell.DisabledColor" Value="{DynamicResource SecondaryTextColor}" />
+                <Setter Property="Shell.UnselectedColor" Value="{DynamicResource SecondaryTextColor}" />
+            </Style>
+            
+            <!-- Button Styles -->
+            <Style TargetType="Button">
+                <Setter Property="TextColor" Value="White"></Setter>
+                <Setter Property="BackgroundColor" Value="{DynamicResource PrimaryColor}"></Setter>
+                <Setter Property="FontFamily" Value="OpenSansRegular"></Setter>
+                <Setter Property="FontSize" Value="14"></Setter>
+                <Setter Property="CornerRadius" Value="8"></Setter>
+                <Setter Property="Padding" Value="14,10"></Setter>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

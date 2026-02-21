@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:WeClimb.Views.Controls"
+             x:Class="WeClimb.Views.WeeklyChallenges"
+             BackgroundColor="#FAFAFA"
+             Title="Weekly Challenges">
+
+    <Grid RowDefinitions="*,Auto" ColumnDefinitions="*">
+
+        <!-- Background image -->
+        <Image Source="climbing_pattern_bg.svg"
+               Aspect="AspectFill"
+               Opacity="0.9"
+               Grid.RowSpan="2"
+               Grid.ColumnSpan="1"
+               IsVisible="True" />
+
+        <!-- Main content -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="25">
+
+                <!-- Avatar bar -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Frame CornerRadius="25"
+                           IsClippedToBounds="True"
+                           Padding="0"
+                           HeightRequest="40"
+                           WidthRequest="40"
+                           BorderColor="Transparent"
+                           Grid.Column="0">
+                        <Image Source="user_avatar.png"
+                               Aspect="AspectFill" />
+                    </Frame>
+
+                    <Frame CornerRadius="25"
+                           IsClippedToBounds="True"
+                           Padding="0"
+                           HeightRequest="40"
+                           WidthRequest="40"
+                           BackgroundColor="WhiteSmoke"
+                           Grid.Column="2">
+                        <Image Source="heart_icon.png"
+                               HeightRequest="20"
+                               WidthRequest="20"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Frame>
+                </Grid>
+
+                <!-- Back button -->
+                <Frame CornerRadius="20"
+                       IsClippedToBounds="True"
+                       Padding="0"
+                       HeightRequest="40"
+                       WidthRequest="40"
+                       BackgroundColor="WhiteSmoke"
+                       HorizontalOptions="Start">
+                    <ImageButton Source="arrow_left.png"
+                                 HeightRequest="15"
+                                 WidthRequest="15"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 BackgroundColor="Transparent"
+                                 Clicked="OnBackClicked" />
+                </Frame>
+
+                <!-- Title -->
+                <Label Text="Weekly&#10;challenges"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       TextColor="Black" />
+
+                <!-- Challenge cards (unchanged) -->
+                <!-- Include your existing Frames for PEAK and VERTICAL PATH here -->
+
+                <!-- Days left -->
+                <Label Text="3 days left"
+                       TextColor="#666666"
+                       FontSize="14"
+                       Margin="0,-15,0,0" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Reusable Bottom Navigation Bar -->
+        <controls:BottomNavBar Grid.Row="1" />
+    </Grid>
+</ContentPage>

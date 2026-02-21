@@ -1,0 +1,162 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:WeClimb.Views.Controls"
+             x:Class="WeClimb.Views.ProfilePage"
+             BackgroundColor="White">
+
+    <Grid>
+        <!-- Background SVG -->
+        <Image Source="profile_screen.svg"
+               Aspect="AspectFill"
+               Opacity="0.8"
+               Grid.RowSpan="2"
+               IsVisible="True"/>
+
+        <!-- Main Layout -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="20" Padding="20" Margin="0,0,0,90">
+
+                <!-- Profile Section -->
+                <VerticalStackLayout HeightRequest="220" Spacing="12" HorizontalOptions="Center">
+                    <Frame WidthRequest="120"
+                           HeightRequest="120"
+                           CornerRadius="60"
+                           IsClippedToBounds="True"
+                           HasShadow="False"
+                           Padding="0"
+                           HorizontalOptions="Center">
+                        <Image Source="background.jpg"
+                               Aspect="AspectFill"
+                               WidthRequest="120"
+                               HeightRequest="120" />
+                    </Frame>
+
+                    <Label Text="Ioana Ionescu"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="Black"
+                           HorizontalOptions="Center" />
+                    <Label Text="Experienced Climber"
+                           FontSize="16"
+                           TextColor="Gray"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- Stats Card -->
+                <Grid HeightRequest="130" ColumnDefinitions="Auto, *"
+                      ColumnSpacing="20"
+                      HorizontalOptions="Center">
+                    <Frame CornerRadius="24"
+                           BackgroundColor="#528D79"
+                           Padding="24"
+                           HasShadow="True"
+                           WidthRequest="220"
+                           HeightRequest="130"
+                           VerticalOptions="Start">
+                        <VerticalStackLayout Spacing="6">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Duration:" FontSize="16" TextColor="White" Grid.Column="0" />
+                                <Label Text="4.5h" FontSize="22" FontAttributes="Bold" TextColor="White" Grid.Column="1" HorizontalOptions="End" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Elevation:" FontSize="16" TextColor="White" Grid.Column="0" />
+                                <Label Text="832m" FontSize="22" FontAttributes="Bold" TextColor="White" Grid.Column="1" HorizontalOptions="End" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <VerticalStackLayout Grid.Column="1"
+                                         VerticalOptions="Center"
+                                         Spacing="12">
+                        <Label>
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Streak " />
+                                    <Span Text="12 days" FontAttributes="Bold" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label>
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Session avg " />
+                                    <Span Text="2h" FontAttributes="Bold" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label>
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Average diff " />
+                                    <Span Text="Advanced" FontAttributes="Bold" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Weekly Bar Chart -->
+                <VerticalStackLayout Margin="0,40,0,0">
+                    <Grid HeightRequest="240" Padding="20,0" ColumnSpacing="12" HorizontalOptions="Fill">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <VerticalStackLayout Grid.Column="0" VerticalOptions="End" HorizontalOptions="Center">
+                            <BoxView HeightRequest="60" WidthRequest="28" Color="#E0E0E0" CornerRadius="14"/>
+                            <Label Text="Mon" FontSize="14" HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="End" HorizontalOptions="Center">
+                            <BoxView HeightRequest="80" WidthRequest="28" Color="#E0E0E0" CornerRadius="14"/>
+                            <Label Text="Tue" FontSize="14" HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2" VerticalOptions="End" HorizontalOptions="Center">
+                            <BoxView HeightRequest="120" WidthRequest="28" Color="#E0E0E0" CornerRadius="14"/>
+                            <Label Text="Wed" FontSize="14" HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="3" VerticalOptions="End" HorizontalOptions="Center">
+                            <BoxView HeightRequest="160" WidthRequest="28" Color="#E0E0E0" CornerRadius="14"/>
+                            <Label Text="Thu" FontSize="14" HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="4" VerticalOptions="End" HorizontalOptions="Center">
+                            <BoxView HeightRequest="220" WidthRequest="28" Color="#3E8C7A" CornerRadius="14"/>
+                            <Label Text="Fri" FontSize="14" FontAttributes="Bold" TextColor="Black" HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="5" VerticalOptions="End" HorizontalOptions="Center">
+                            <BoxView HeightRequest="80" WidthRequest="28" Color="#E0E0E0" CornerRadius="14"/>
+                            <Label Text="Sat" FontSize="14" HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="6" VerticalOptions="End" HorizontalOptions="Center">
+                            <BoxView HeightRequest="70" WidthRequest="28" Color="#E0E0E0" CornerRadius="14"/>
+                            <Label Text="Sun" FontSize="14" HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Summary Text -->
+                <Label Text="You climbed 2 tracks on Friday."
+                       FontSize="14"
+                       HorizontalOptions="Center" />
+                <Label Text="Total time: 1h 40m     Elevation: 210m"
+                       FontSize="12"
+                       HorizontalOptions="Center"
+                       TextColor="Gray" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ✅ Reusable Bottom Navigation -->
+        <controls:BottomNavBar Grid.Row="1" />
+    </Grid>
+</ContentPage>

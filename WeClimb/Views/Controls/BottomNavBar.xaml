@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeClimb.Views.Controls.BottomNavBar">
+
+    <Grid BackgroundColor="White"
+          Padding="15,12"
+          ColumnDefinitions="*,*,*,*,*"
+          VerticalOptions="End">
+        <ImageButton Source="icon_home.png" 
+                     Grid.Column="0" 
+                     BackgroundColor="Transparent"
+                     HeightRequest="40"
+                     WidthRequest="40"
+                     HorizontalOptions="Center"
+                     Clicked="OnHomeClicked" />
+        <ImageButton Source="icon_search.png" 
+                     Grid.Column="1" 
+                     BackgroundColor="Transparent"
+                     HeightRequest="50"
+                     WidthRequest="50"
+                     HorizontalOptions="Center"
+                     Clicked="OnSearchClicked" />
+
+        <Frame CornerRadius="30"
+               HeightRequest="50"
+               WidthRequest="50"
+               BackgroundColor="#4C9F82"
+               Grid.Column="2"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               Padding="0">
+            <Label Text="+" TextColor="White" FontSize="30"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   VerticalTextAlignment="Center"
+                   HorizontalTextAlignment="Center" />
+        </Frame>
+
+        <ImageButton Source="icon_target.png" 
+                     Grid.Column="3" 
+                     BackgroundColor="Transparent"
+                     HeightRequest="30"
+                     WidthRequest="30"
+                     HorizontalOptions="Center"
+                     Clicked="OnTargetClicked" />
+        <ImageButton Source="icon_profile.png" 
+                     Grid.Column="4" 
+                     BackgroundColor="Transparent"
+                     HeightRequest="55"
+                     WidthRequest="55"
+                     HorizontalOptions="Center"
+                     Clicked="OnProfileClicked" />
+    </Grid>
+</ContentView>

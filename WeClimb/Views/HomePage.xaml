@@ -1,0 +1,214 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:WeClimb.Views.Controls"
+             x:Class="WeClimb.Views.HomePage"
+             BackgroundColor="#FAFAFA"
+             Title="Home">
+
+    <Grid RowDefinitions="*,Auto" ColumnDefinitions="*">
+
+        <!-- Background -->
+        <Image Source="home_background.svg"
+               Aspect="AspectFill"
+               Opacity="0.1"
+               Grid.RowSpan="2"/>
+
+        <!-- Main scrollable content -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- Welcome section -->
+                <StackLayout Spacing="5" Margin="0,10,0,15">
+                    <Label Text="Welcome back!" 
+                           FontSize="16" 
+                           TextColor="#888888"/>
+                    
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Text="Hello, Ioana" 
+                               FontSize="28" 
+                               FontAttributes="Bold" 
+                               TextColor="Black"
+                               Grid.Column="0"/>
+                        
+                        <Frame CornerRadius="20" 
+                               HeightRequest="40" 
+                               WidthRequest="40" 
+                               Padding="0"
+                               IsClippedToBounds="True"
+                               HasShadow="False"
+                               Grid.Column="1">
+                            <Image Source="user_photo.jpg" 
+                                   Aspect="AspectFill"/>
+                        </Frame>
+                    </Grid>
+                </StackLayout>
+
+                <!-- Calendar/Date Selection -->
+                <StackLayout>
+                    <Grid ColumnDefinitions="Auto, *, Auto" Margin="0,0,0,10">
+                        <ImageButton x:Name="previousWeekButton"
+                                     Source="arrow_left.png"
+                                     HeightRequest="24"
+                                     WidthRequest="24"
+                                     BackgroundColor="Transparent"
+                                     Grid.Column="0"
+                                     Clicked="OnPreviousWeekClicked"/>
+                        
+                        <Label x:Name="weekLabel"
+                               Text="May 15-21, 2025"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               FontSize="14"
+                               TextColor="#888888"
+                               Grid.Column="1"/>
+                        
+                        <ImageButton x:Name="nextWeekButton"
+                                     Source="arrow_right.png"
+                                     HeightRequest="24"
+                                     WidthRequest="24"
+                                     BackgroundColor="Transparent"
+                                     Grid.Column="2"
+                                     Clicked="OnNextWeekClicked"/>
+                    </Grid>
+
+                    <ScrollView x:Name="calendarScrollView" 
+                                Orientation="Horizontal"
+                                HorizontalScrollBarVisibility="Never">
+                        <HorizontalStackLayout x:Name="calendarContainer" Spacing="10">
+                            <!-- calendar days generated in code -->
+                        </HorizontalStackLayout>
+                    </ScrollView>
+                </StackLayout>
+
+                <!-- Training Progress Card -->
+                <Frame Padding="15" 
+                       HasShadow="True"
+                       CornerRadius="20" 
+                       BackgroundColor="White">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <StackLayout Grid.Column="0" Spacing="15">
+                            <Grid ColumnDefinitions="Auto, *">
+                                <Label Text="3/5" 
+                                       FontSize="24" 
+                                       FontAttributes="Bold" 
+                                       TextColor="Black"
+                                       Grid.Column="0"/>
+                                <Label Text="trainings completed" 
+                                       FontSize="16" 
+                                       TextColor="#888888"
+                                       VerticalOptions="Center"
+                                       Grid.Column="1"
+                                       Margin="5,0,0,0"/>
+                                <Image Source="arrow_external_link.png"
+                                       HeightRequest="16"
+                                       WidthRequest="16"
+                                       HorizontalOptions="End"
+                                       VerticalOptions="Start"
+                                       Grid.ColumnSpan="2"/>
+                            </Grid>
+                            
+                            <Frame BackgroundColor="#EEF2F1" 
+                                   HeightRequest="10" 
+                                   HasShadow="False"
+                                   Padding="0"
+                                   CornerRadius="5">
+                                <BoxView BackgroundColor="#468A6F" 
+                                         HorizontalOptions="Start" 
+                                         WidthRequest="150"/>
+                            </Frame>
+                            
+                            <Grid ColumnDefinitions="Auto, Auto" 
+                                  HorizontalOptions="Start">
+                                <Label Text="Go To" 
+                                       VerticalOptions="Center"
+                                       TextColor="#666666"
+                                       Grid.Column="0"/>
+                                <Frame CornerRadius="15" 
+                                       BackgroundColor="#222222" 
+                                       Padding="8,4"
+                                       HasShadow="False"
+                                       Grid.Column="1"
+                                       Margin="5,0,0,0">
+                                    <Label Text=">>>" 
+                                           TextColor="White" 
+                                           FontAttributes="Bold"/>
+                                </Frame>
+                            </Grid>
+                        </StackLayout>
+
+                        <Image Source="climber_icon.png"
+                               HeightRequest="120"
+                               WidthRequest="90"
+                               Aspect="AspectFit"
+                               HorizontalOptions="End"
+                               VerticalOptions="End"
+                               Grid.Column="1"/>
+                    </Grid>
+                </Frame>
+
+                <!-- Recommended Track Section -->
+                <Label Text="Recommended track" 
+                       FontSize="16" 
+                       TextColor="#888888"/>
+                
+                <Frame Padding="0" 
+                       HasShadow="True"
+                       CornerRadius="20" 
+                       IsClippedToBounds="True"
+                       HeightRequest="200">
+                    <Grid>
+                        <Image Source="recommended_track.jpg"
+                               Aspect="AspectFill"/>
+
+                        <Image Source="photo1.jpg"
+                               Opacity="0.7"
+                               HeightRequest="200"
+                               WidthRequest="320"
+                               Aspect="AspectFill"
+                               HorizontalOptions="End"
+                               VerticalOptions="Center"
+                               Rotation="-10" />
+
+                        <FlexLayout Direction="Row" 
+                                    JustifyContent="SpaceBetween"
+                                    Margin="10">
+                            <Frame BackgroundColor="White" 
+                                   Opacity="0.8"
+                                   CornerRadius="15"
+                                   Padding="5">
+                                <FlexLayout Direction="Row">
+                                    <Image Source="difficulty_icon.png" 
+                                           HeightRequest="20" 
+                                           WidthRequest="20"/>
+                                    <Image Source="heart_icon.png" 
+                                           HeightRequest="20" 
+                                           WidthRequest="20"/>
+                                    <Image Source="stats_icon.png" 
+                                           HeightRequest="20" 
+                                           WidthRequest="20"/>
+                                </FlexLayout>
+                            </Frame>
+                            
+                            <Frame BackgroundColor="White" 
+                                   Opacity="0.7"
+                                   CornerRadius="15"
+                                   Padding="8"
+                                   HeightRequest="30"
+                                   WidthRequest="30">
+                                <Image Source="arrow_right.png" 
+                                       HeightRequest="20" 
+                                       WidthRequest="20"/>
+                            </Frame>
+                        </FlexLayout>
+                    </Grid>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ✅ Reusable bottom navigation bar -->
+        <controls:BottomNavBar Grid.Row="1" />
+
+    </Grid>
+</ContentPage>

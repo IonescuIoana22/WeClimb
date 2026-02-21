@@ -1,0 +1,121 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeClimb.Views.MyPage"
+             BackgroundColor="White">
+
+    <Grid>
+        <!-- Background -->
+        <Image Source="profile_screen.svg"
+               Aspect="AspectFill"
+               Opacity="0.9"
+               Grid.RowSpan="2" />
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Main Content -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="30"
+                                 Padding="30"
+                                 Margin="0,40,0,90"
+                                 HorizontalOptions="FillAndExpand">
+
+                <!-- Profile Picture -->
+                <AbsoluteLayout WidthRequest="140" HeightRequest="140"
+                                HorizontalOptions="Center">
+                    <Frame WidthRequest="140"
+                           HeightRequest="140"
+                           CornerRadius="70"
+                           IsClippedToBounds="True"
+                           Padding="0"
+                           HasShadow="False"
+                           AbsoluteLayout.LayoutBounds="0.5,0.5,140,140"
+                           AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <Image Source="background.jpg"
+                               Aspect="AspectFill"
+                               WidthRequest="140"
+                               HeightRequest="140" />
+                    </Frame>
+                </AbsoluteLayout>
+
+                <!-- Name and Role -->
+                <Label Text="Ioana Ionescu"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="Black"
+                       HorizontalOptions="Center" />
+                <Label Text="Experienced Climber"
+                       FontSize="16"
+                       TextColor="Gray"
+                       HorizontalOptions="Center" />
+
+                <!-- Settings Card -->
+                <Frame CornerRadius="40"
+                       BackgroundColor="White"
+                       Padding="30"
+                       HasShadow="True"
+                       HorizontalOptions="FillAndExpand">
+                    <VerticalStackLayout Spacing="25">
+
+                        <!-- Edit Profile -->
+                        <Border StrokeThickness="0"
+                                BackgroundColor="White"
+                                Stroke="Transparent">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnEditProfileTapped" />
+                            </Border.GestureRecognizers>
+                            <Grid x:Name="EditProfileGrid" ColumnDefinitions="Auto,*,Auto" Padding="10">
+                                <Label Text="👤" FontSize="22" Grid.Column="0" />
+                                <Label Text="Edit profile" FontSize="17" FontAttributes="Bold" Grid.Column="1" />
+                                <Label Text="›" FontSize="22" Grid.Column="2" TextColor="Gray" />
+                            </Grid>
+                        </Border>
+
+                        <!-- View Stats -->
+                        <Border StrokeThickness="0"
+                                BackgroundColor="White"
+                                Stroke="Transparent">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnViewStatsTapped" />
+                            </Border.GestureRecognizers>
+                            <Grid x:Name="ViewStatsGrid" ColumnDefinitions="Auto,*,Auto" Padding="10">
+                                <Label Text="📊" FontSize="22" Grid.Column="0" />
+                                <Label Text="View Stats" FontSize="17" FontAttributes="Bold" Grid.Column="1" />
+                                <Label Text="›" FontSize="22" Grid.Column="2" TextColor="Gray" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Settings -->
+                        <Border StrokeThickness="0"
+                                BackgroundColor="White"
+                                Stroke="Transparent">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSettingsTapped" />
+                            </Border.GestureRecognizers>
+                            <Grid x:Name="SettingsGrid" ColumnDefinitions="Auto,*,Auto" Padding="10">
+                                <Label Text="⚙️" FontSize="22" Grid.Column="0" />
+                                <Label Text="Settings" FontSize="17" FontAttributes="Bold" Grid.Column="1" />
+                                <Label Text="›" FontSize="22" Grid.Column="2" TextColor="Gray" />
+                            </Grid>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Navigation Bar -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*,*,*"
+              Padding="10"
+              BackgroundColor="White">
+            <Label Text="🏠" FontSize="26" HorizontalOptions="Center" />
+            <Label Text="➕" FontSize="32" HorizontalOptions="Center" Grid.Column="1"/>
+            <Label Text="📊" FontSize="26" HorizontalOptions="Center" Grid.Column="2"/>
+            <Label Text="👤" FontSize="26" HorizontalOptions="Center" Grid.Column="3"/>
+        </Grid>
+    </Grid>
+</ContentPage>
